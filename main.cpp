@@ -12,16 +12,16 @@ struct Place {std::string name, cuisine; double rating, reviews, score;};
 
 int main()
 {
-    const std::string url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSA_qkgNUNVm51HpKcmOotnJGj5eWMFUawc9QrhUTf2erJDp8gL6XJ0GYyVneq1mAZSEOWhKVEZPOfr/pub?output=csv";
+    const std::string url = "PASTE_LINK_HERE";
     const std::string path = "Best Restaurants in Orchard.csv";
 
 
     std::string command = "curl -f -s -S -L -o \"" + path + "\" \"" + url + "\"";
     //curl: A program that downloads things from the Internet
     // -f: Treat an error page from the website as a failure
-    //-s : Silent, no progress bar
+    //-s: Silent, no progress bar
     //-S: Still show error message
-    // -L Follow redirects if the link forwards elsewhere
+    // -L: Follow redirects if the link forwards elsewhere
     //-o: Save the download to the file name that follows
     if (std::system(command.c_str()) != 0)
         std::cout << "Download failed, trying the saved copy\n";
